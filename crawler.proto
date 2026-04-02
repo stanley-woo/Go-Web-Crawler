@@ -1,0 +1,40 @@
+syntax = "proto3";
+package api;
+option go_package = "./api";
+
+service Master {
+    rpc Register(RegisterRequest) returns (RegisterResponse);
+    rpc GetTask(TaskRequest) returns (CrawlTask);
+    rpc SubmitResult(stream CrawlResult) returns (SubmitResponse);
+}
+
+message RegisterRequest {
+    string worker_id = 1;
+}
+
+message RegisterResponse {
+    bool success = 1;
+}
+
+message TaskRequest {
+    string worker_id = 1;
+}
+
+message CrawlTask {
+    string url = 1;
+    int32 timeout = 2;
+    int32 current_depth = 3;
+}
+
+message CrawlResult {
+    string original_url = 1;
+    string request_id = 2;
+    repeated string links = 3;
+    string content = 4;
+    int32 depth_found = 5;
+
+}
+
+message SubmitResponse {
+    int32 processed_count = 1;
+}
