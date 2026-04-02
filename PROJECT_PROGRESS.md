@@ -164,3 +164,23 @@ Short version:
 
 This file is our running checkpoint.
 We can update it as milestones are completed.
+
+## Progress Log
+
+### 2026-04-02
+
+Completed today:
+
+- created the initial project structure for `cmd` and `pkg` layers
+- added this project progress tracker
+- clarified the separation between protobuf transport types and internal domain types
+- fixed module dependencies with Go tooling
+- confirmed the project builds successfully with `go build ./...`
+- initialized Git for the project
+- connected the local repository to GitHub
+- pushed the initial project state to `origin/main`
+
+Planned next step:
+
+- define the first domain structs in `pkg/models`
+- use those structs to guide the SQLite schema design
